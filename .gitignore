@@ -1,0 +1,10 @@
+.next
+node_modules
+.env
+.codex-runtime
+coverage
+playwright-report
+test-results
+prisma/dev.db
+dist
+*.tsbuildinfo

@@ -1,0 +1,297 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SystemType {
+  INTERNATIONAL
+  DOMESTIC
+}
+
+enum CableStatus {
+  ONLINE
+  AFFECTED
+  OUTAGE
+  PLANNED_MAINTENANCE
+  UNKNOWN
+}
+
+enum ListedStatus {
+  LISTED
+  OTC
+  PRIVATE
+  GOVERNMENT
+  UNKNOWN
+}
+
+enum CompanyRole {
+  OWNER
+  OPERATOR
+  CONSORTIUM_MEMBER
+  LANDING_PARTY
+  MAINTENANCE_NOTICE_PUBLISHER
+  INVESTOR
+  OTHER
+}
+
+enum IncidentType {
+  CABLE_FAULT
+  PARTIAL_FAULT
+  POWER_ISSUE
+  ROUTE_SHIFT
+  LATENCY_SPIKE
+  PACKET_LOSS
+  BGP_ANOMALY
+  PLANNED_MAINTENANCE
+  OTHER
+}
+
+enum Severity {
+  INFO
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum IncidentStatus {
+  OPEN
+  MONITORING
+  RESOLVED
+  UNKNOWN
+}
+
+enum MeasurementType {
+  LATENCY
+  PACKET_LOSS
+  JITTER
+  ROUTE_CHANGE
+  AVAILABILITY
+}
+
+enum ScoreType {
+  CABLE_HEALTH
+  INTERNET_SMOOTHNESS
+}
+
+enum ScoreBand {
+  GREEN
+  YELLOW
+  RED
+  UNKNOWN
+}
+
+enum SourceEntityType {
+  CABLE
+  LANDING_POINT
+  COMPANY
+  CABLE_COMPANY_ROLE
+  INCIDENT
+  MEASUREMENT
+  HEALTH_SCORE
+}
+
+enum SourceType {
+  OFFICIAL
+  INDUSTRY_REFERENCE
+  PUBLIC_DATASET
+  MOCK
+  INTERNAL_RULE
+}
+
+enum SourceConfidence {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum IngestionRunStatus {
+  STARTED
+  SUCCESS
+  FAILED
+  PARTIAL
+}
+
+model Cable {
+  id           String             @id @default(cuid())
+  slug         String             @unique
+  name         String
+  shortName    String
+  systemType   SystemType
+  status       CableStatus
+  taiwanRelated Boolean
+  description  String?
+  notes        String?
+  routeSummary String?
+  capacityText String?
+  ownerNotes   String?
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  landingPoints LandingPoint[]
+  companyRoles CableCompanyRole[]
+  incidents    Incident[]
+  measurements Measurement[]
+  healthScores HealthScore[]
+
+  @@index([status])
+  @@index([taiwanRelated, status])
+}
+
+model LandingPoint {
+  id           String   @id @default(cuid())
+  cableId       String
+  cable         Cable    @relation(fields: [cableId], references: [id], onDelete: Cascade)
+  name         String
+  country      String
+  region       String
+  lat          Float
+  lng          Float
+  isTaiwan     Boolean
+  landingOrder Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([cableId])
+  @@index([country])
+}
+
+model Company {
+  id            String             @id @default(cuid())
+  slug          String             @unique
+  name          String
+  legalName     String?
+  country       String
+  listedStatus  ListedStatus
+  exchange      String?
+  ticker        String?
+  parentCompany String?
+  website       String?
+  description   String?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+  cableRoles    CableCompanyRole[]
+
+  @@index([ticker])
+  @@index([listedStatus])
+}
+
+model CableCompanyRole {
+  id               String           @id @default(cuid())
+  cableId          String
+  companyId        String
+  role             CompanyRole
+  notes            String?
+  sourceUrl        String
+  sourceLabel      String
+  sourceConfidence SourceConfidence
+  lastVerifiedAt   DateTime
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  cable            Cable            @relation(fields: [cableId], references: [id], onDelete: Cascade)
+  company          Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([cableId, companyId, role, sourceUrl])
+  @@index([cableId, role])
+  @@index([companyId, role])
+}
+
+model Incident {
+  id               String           @id @default(cuid())
+  cableId          String?
+  title            String
+  summary          String
+  incidentType     IncidentType
+  severity         Severity
+  status           IncidentStatus
+  startedAt        DateTime
+  detectedAt       DateTime
+  resolvedAt       DateTime?
+  locationText     String?
+  sourceUrl        String
+  sourceLabel      String
+  sourceConfidence SourceConfidence
+  rawPayload       Json?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  cable            Cable?           @relation(fields: [cableId], references: [id], onDelete: SetNull)
+
+  @@index([startedAt])
+  @@index([status])
+  @@index([cableId, status])
+}
+
+model Measurement {
+  id               String           @id @default(cuid())
+  cableId          String?
+  regionKey        String
+  targetName       String
+  measurementType  MeasurementType
+  value            Float
+  unit             String
+  baselineValue    Float?
+  deviationPct     Float?
+  measuredAt       DateTime
+  sourceUrl        String?
+  sourceLabel      String
+  sourceConfidence SourceConfidence
+  createdAt        DateTime         @default(now())
+  cable            Cable?           @relation(fields: [cableId], references: [id], onDelete: SetNull)
+
+  @@index([regionKey, measurementType, measuredAt])
+  @@index([measuredAt])
+}
+
+model HealthScore {
+  id          String    @id @default(cuid())
+  cableId     String?
+  regionKey   String
+  scoreType   ScoreType
+  score       Int
+  band        ScoreBand
+  explanation String
+  computedAt  DateTime
+  factors     Json
+  createdAt   DateTime  @default(now())
+  cable       Cable?    @relation(fields: [cableId], references: [id], onDelete: SetNull)
+
+  @@index([cableId, scoreType, computedAt])
+  @@index([regionKey, scoreType, computedAt])
+}
+
+model SourceRecord {
+  id               String           @id @default(cuid())
+  entityType       SourceEntityType
+  entityId         String
+  sourceUrl        String
+  sourceLabel      String
+  sourceType       SourceType
+  sourceConfidence SourceConfidence
+  fetchedAt        DateTime
+  lastVerifiedAt   DateTime?
+  hash             String?
+  rawExcerpt       String?
+  createdAt        DateTime         @default(now())
+
+  @@index([entityType, entityId])
+  @@index([sourceType, fetchedAt])
+}
+
+model IngestionRun {
+  id             String             @id @default(cuid())
+  jobName        String
+  status         IngestionRunStatus
+  startedAt      DateTime           @default(now())
+  finishedAt     DateTime?
+  recordsCreated Int                @default(0)
+  recordsUpdated Int                @default(0)
+  recordsSkipped Int                @default(0)
+  errorMessage   String?
+  metadata       Json?
+
+  @@index([jobName, startedAt])
+  @@index([status])
+}

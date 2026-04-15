@@ -1,0 +1,136 @@
+[
+  {
+    "slug": "apricot",
+    "name": "Apricot",
+    "shortName": "Apricot",
+    "systemType": "INTERNATIONAL",
+    "status": "AFFECTED",
+    "taiwanRelated": true,
+    "description": "Newer Asia-Pacific cable project represented here with deterministic mock consortium data.",
+    "notes": "Used to demonstrate modern investor roles alongside operator roles.",
+    "routeSummary": "Taiwan -> Japan -> Guam -> Singapore",
+    "capacityText": "High-capacity new-build system",
+    "ownerNotes": "Hyperscaler capital participation is separated from telecom landing operations.",
+    "landingPoints": [
+      { "name": "Toucheng", "country": "Taiwan", "region": "Yilan", "lat": 24.84, "lng": 121.83, "isTaiwan": true, "landingOrder": 1 },
+      { "name": "Chikura", "country": "Japan", "region": "Chiba", "lat": 34.97, "lng": 139.95, "isTaiwan": false, "landingOrder": 2 },
+      { "name": "Piti", "country": "Guam", "region": "Guam", "lat": 13.46, "lng": 144.69, "isTaiwan": false, "landingOrder": 3 },
+      { "name": "Changi", "country": "Singapore", "region": "Singapore", "lat": 1.35, "lng": 103.99, "isTaiwan": false, "landingOrder": 4 }
+    ],
+    "companies": [
+      { "companySlug": "chunghwa-telecom", "role": "LANDING_PARTY", "notes": "Taiwan landing party placeholder", "sourceUrl": "https://mock.local/catalog/cables/apricot#cht", "sourceLabel": "MOCK Project Brief", "sourceConfidence": "MEDIUM", "lastVerifiedAt": "2026-04-08T10:00:00.000Z" },
+      { "companySlug": "google", "role": "INVESTOR", "notes": "Investor placeholder", "sourceUrl": "https://mock.local/catalog/cables/apricot#google", "sourceLabel": "MOCK Project Brief", "sourceConfidence": "MEDIUM", "lastVerifiedAt": "2026-04-08T10:00:00.000Z" },
+      { "companySlug": "meta", "role": "INVESTOR", "notes": "Investor placeholder", "sourceUrl": "https://mock.local/catalog/cables/apricot#meta", "sourceLabel": "MOCK Project Brief", "sourceConfidence": "MEDIUM", "lastVerifiedAt": "2026-04-08T10:00:00.000Z" }
+    ]
+  },
+  {
+    "slug": "sjc2",
+    "name": "Southeast Asia-Japan Cable 2",
+    "shortName": "SJC2",
+    "systemType": "INTERNATIONAL",
+    "status": "ONLINE",
+    "taiwanRelated": true,
+    "description": "Regional cable system linking Taiwan, Northeast Asia, and Southeast Asia.",
+    "notes": "Healthy in the mock dataset despite nearby latency anomalies in one region.",
+    "routeSummary": "Taiwan -> Hong Kong -> Singapore -> Japan",
+    "capacityText": "Regional express path",
+    "ownerNotes": "Multi-operator consortium.",
+    "landingPoints": [
+      { "name": "Fangshan", "country": "Taiwan", "region": "Pingtung", "lat": 22.26, "lng": 120.65, "isTaiwan": true, "landingOrder": 1 },
+      { "name": "Tseung Kwan O", "country": "Hong Kong", "region": "New Territories", "lat": 22.31, "lng": 114.26, "isTaiwan": false, "landingOrder": 2 },
+      { "name": "Changi", "country": "Singapore", "region": "Singapore", "lat": 1.35, "lng": 103.99, "isTaiwan": false, "landingOrder": 3 },
+      { "name": "Shima", "country": "Japan", "region": "Mie", "lat": 34.33, "lng": 136.82, "isTaiwan": false, "landingOrder": 4 }
+    ],
+    "companies": [
+      { "companySlug": "chunghwa-telecom", "role": "CONSORTIUM_MEMBER", "notes": "Taiwan consortium participant", "sourceUrl": "https://mock.local/catalog/cables/sjc2#cht", "sourceLabel": "MOCK Cable Catalog", "sourceConfidence": "HIGH", "lastVerifiedAt": "2026-04-09T02:00:00.000Z" },
+      { "companySlug": "softbank", "role": "CONSORTIUM_MEMBER", "notes": "Japan consortium participant", "sourceUrl": "https://mock.local/catalog/cables/sjc2#softbank", "sourceLabel": "MOCK Cable Catalog", "sourceConfidence": "MEDIUM", "lastVerifiedAt": "2026-04-08T10:00:00.000Z" }
+    ]
+  },
+  {
+    "slug": "aug-east",
+    "name": "Asia United Gateway East",
+    "shortName": "AUG East",
+    "systemType": "INTERNATIONAL",
+    "status": "ONLINE",
+    "taiwanRelated": true,
+    "description": "Demo Taiwan-related regional system used for route diversity and alternate path views.",
+    "notes": "Represents a stable alternate path in the mock dashboard.",
+    "routeSummary": "Taiwan -> Hong Kong -> Singapore -> Japan",
+    "capacityText": "Regional backbone",
+    "ownerNotes": "Multiple operating responsibilities by geography.",
+    "landingPoints": [
+      { "name": "Toucheng", "country": "Taiwan", "region": "Yilan", "lat": 24.84, "lng": 121.83, "isTaiwan": true, "landingOrder": 1 },
+      { "name": "Tseung Kwan O", "country": "Hong Kong", "region": "New Territories", "lat": 22.31, "lng": 114.26, "isTaiwan": false, "landingOrder": 2 },
+      { "name": "Changi", "country": "Singapore", "region": "Singapore", "lat": 1.35, "lng": 103.99, "isTaiwan": false, "landingOrder": 3 },
+      { "name": "Shima", "country": "Japan", "region": "Mie", "lat": 34.33, "lng": 136.82, "isTaiwan": false, "landingOrder": 4 }
+    ],
+    "companies": [
+      { "companySlug": "chunghwa-telecom", "role": "CONSORTIUM_MEMBER", "notes": "Taiwan participant placeholder", "sourceUrl": "https://mock.local/catalog/cables/aug-east#cht", "sourceLabel": "MOCK Cable Catalog", "sourceConfidence": "HIGH", "lastVerifiedAt": "2026-04-09T02:00:00.000Z" },
+      { "companySlug": "singtel", "role": "OPERATOR", "notes": "Regional operations placeholder", "sourceUrl": "https://mock.local/catalog/cables/aug-east#singtel", "sourceLabel": "MOCK Cable Catalog", "sourceConfidence": "MEDIUM", "lastVerifiedAt": "2026-04-08T10:00:00.000Z" }
+    ]
+  },
+  {
+    "slug": "e2a",
+    "name": "E2A",
+    "shortName": "E2A",
+    "systemType": "INTERNATIONAL",
+    "status": "ONLINE",
+    "taiwanRelated": true,
+    "description": "Emerging east-to-Asia connectivity route placeholder in the MVP data model.",
+    "notes": "Included to make the Taiwan-centric cable list feel operationally complete.",
+    "routeSummary": "Taiwan -> Japan -> US West",
+    "capacityText": "Next-generation international system",
+    "ownerNotes": "Investor and operator roles are deliberately separated.",
+    "landingPoints": [
+      { "name": "Tainan", "country": "Taiwan", "region": "Tainan", "lat": 23, "lng": 120.16, "isTaiwan": true, "landingOrder": 1 },
+      { "name": "Chikura", "country": "Japan", "region": "Chiba", "lat": 34.97, "lng": 139.95, "isTaiwan": false, "landingOrder": 2 },
+      { "name": "Morro Bay", "country": "United States", "region": "California", "lat": 35.36, "lng": -120.85, "isTaiwan": false, "landingOrder": 3 }
+    ],
+    "companies": [
+      { "companySlug": "chunghwa-telecom", "role": "CONSORTIUM_MEMBER", "notes": "Taiwan-side participation placeholder", "sourceUrl": "https://mock.local/catalog/cables/e2a#cht", "sourceLabel": "MOCK Project Brief", "sourceConfidence": "MEDIUM", "lastVerifiedAt": "2026-04-08T10:00:00.000Z" },
+      { "companySlug": "google", "role": "INVESTOR", "notes": "Investor placeholder", "sourceUrl": "https://mock.local/catalog/cables/e2a#google", "sourceLabel": "MOCK Project Brief", "sourceConfidence": "MEDIUM", "lastVerifiedAt": "2026-04-08T10:00:00.000Z" }
+    ]
+  },
+  {
+    "slug": "tm2",
+    "name": "Taiwan Metro 2",
+    "shortName": "TM2",
+    "systemType": "DOMESTIC",
+    "status": "ONLINE",
+    "taiwanRelated": true,
+    "description": "Domestic Taiwan system included to add realism to landing point and status views.",
+    "notes": "Domestic cable for local redundancy scenarios.",
+    "routeSummary": "New Taipei -> Hualien -> Kaohsiung",
+    "capacityText": "Domestic ring capacity",
+    "ownerNotes": "Primarily local operator stakeholders.",
+    "landingPoints": [
+      { "name": "Bali", "country": "Taiwan", "region": "New Taipei", "lat": 25.14, "lng": 121.4, "isTaiwan": true, "landingOrder": 1 },
+      { "name": "Hualien", "country": "Taiwan", "region": "Hualien", "lat": 23.99, "lng": 121.62, "isTaiwan": true, "landingOrder": 2 },
+      { "name": "Kaohsiung", "country": "Taiwan", "region": "Kaohsiung", "lat": 22.62, "lng": 120.3, "isTaiwan": true, "landingOrder": 3 }
+    ],
+    "companies": [
+      { "companySlug": "taiwan-mobile", "role": "OPERATOR", "notes": "Domestic operator placeholder", "sourceUrl": "https://mock.local/catalog/cables/tm2#twm", "sourceLabel": "MOCK Domestic Registry", "sourceConfidence": "MEDIUM", "lastVerifiedAt": "2026-04-08T10:00:00.000Z" }
+    ]
+  },
+  {
+    "slug": "tm3",
+    "name": "Taiwan Metro 3",
+    "shortName": "TM3",
+    "systemType": "DOMESTIC",
+    "status": "ONLINE",
+    "taiwanRelated": true,
+    "description": "Domestic Taiwan system included for dashboard completeness.",
+    "notes": "Useful for UI realism in mixed domestic and international views.",
+    "routeSummary": "Taoyuan -> Tainan -> Pingtung",
+    "capacityText": "Domestic backbone capacity",
+    "ownerNotes": "Taiwan operator ecosystem placeholder.",
+    "landingPoints": [
+      { "name": "Guanyin", "country": "Taiwan", "region": "Taoyuan", "lat": 25.04, "lng": 121.08, "isTaiwan": true, "landingOrder": 1 },
+      { "name": "Tainan", "country": "Taiwan", "region": "Tainan", "lat": 23, "lng": 120.16, "isTaiwan": true, "landingOrder": 2 },
+      { "name": "Fangshan", "country": "Taiwan", "region": "Pingtung", "lat": 22.26, "lng": 120.65, "isTaiwan": true, "landingOrder": 3 }
+    ],
+    "companies": [
+      { "companySlug": "far-eastone", "role": "OPERATOR", "notes": "Domestic operator placeholder", "sourceUrl": "https://mock.local/catalog/cables/tm3#fet", "sourceLabel": "MOCK Domestic Registry", "sourceConfidence": "MEDIUM", "lastVerifiedAt": "2026-04-08T10:00:00.000Z" }
+    ]
+  }
+]

@@ -1,0 +1,118 @@
+[
+  {
+    "slug": "apcn2",
+    "name": "Asia Pacific Cable Network 2",
+    "shortName": "APCN2",
+    "systemType": "INTERNATIONAL",
+    "status": "AFFECTED",
+    "taiwanRelated": true,
+    "description": "Taiwan-linked segment of a broader Asia-Pacific cable network used for regional and international traffic exchange.",
+    "notes": "Mock catalog entry emphasizing consortium ownership rather than single-company control.",
+    "routeSummary": "Taiwan -> China -> Korea -> Japan",
+    "capacityText": "Multi-terabit legacy regional system",
+    "ownerNotes": "Consortium-based system with multiple landing and operating parties.",
+    "landingPoints": [
+      { "name": "Toucheng", "country": "Taiwan", "region": "Yilan", "lat": 24.84, "lng": 121.83, "isTaiwan": true, "landingOrder": 1 },
+      { "name": "Chongming", "country": "China", "region": "Shanghai", "lat": 31.62, "lng": 121.39, "isTaiwan": false, "landingOrder": 2 },
+      { "name": "Busan", "country": "South Korea", "region": "Busan", "lat": 35.1, "lng": 129.04, "isTaiwan": false, "landingOrder": 3 },
+      { "name": "Chikura", "country": "Japan", "region": "Chiba", "lat": 34.97, "lng": 139.95, "isTaiwan": false, "landingOrder": 4 }
+    ],
+    "companies": [
+      { "companySlug": "chunghwa-telecom", "role": "LANDING_PARTY", "notes": "Taiwan landing operator", "sourceUrl": "https://mock.local/catalog/cables/apcn2#cht-landing", "sourceLabel": "MOCK Cable Catalog", "sourceConfidence": "HIGH", "lastVerifiedAt": "2026-04-09T02:00:00.000Z" },
+      { "companySlug": "chunghwa-telecom", "role": "CONSORTIUM_MEMBER", "notes": "Taiwan consortium participant", "sourceUrl": "https://mock.local/catalog/cables/apcn2#cht-consortium", "sourceLabel": "MOCK Cable Catalog", "sourceConfidence": "HIGH", "lastVerifiedAt": "2026-04-09T02:00:00.000Z" },
+      { "companySlug": "ntt", "role": "CONSORTIUM_MEMBER", "notes": "Japan consortium participant", "sourceUrl": "https://mock.local/catalog/cables/apcn2#ntt", "sourceLabel": "MOCK Cable Catalog", "sourceConfidence": "MEDIUM", "lastVerifiedAt": "2026-04-08T10:00:00.000Z" }
+    ]
+  },
+  {
+    "slug": "apg",
+    "name": "Asia Pacific Gateway",
+    "shortName": "APG",
+    "systemType": "INTERNATIONAL",
+    "status": "AFFECTED",
+    "taiwanRelated": true,
+    "description": "High-capacity Asia regional system connecting Taiwan with major hubs across Northeast and Southeast Asia.",
+    "notes": "Frequently used as an alternate path during Taiwan regional reroutes.",
+    "routeSummary": "Taiwan -> Hong Kong -> Philippines -> Malaysia -> Singapore",
+    "capacityText": "54 Tbps design-class demo metadata",
+    "ownerNotes": "Operational decisions are shared across consortium members.",
+    "landingPoints": [
+      { "name": "Toucheng", "country": "Taiwan", "region": "Yilan", "lat": 24.84, "lng": 121.83, "isTaiwan": true, "landingOrder": 1 },
+      { "name": "Tseung Kwan O", "country": "Hong Kong", "region": "New Territories", "lat": 22.31, "lng": 114.26, "isTaiwan": false, "landingOrder": 2 },
+      { "name": "Batangas", "country": "Philippines", "region": "Batangas", "lat": 13.76, "lng": 121.06, "isTaiwan": false, "landingOrder": 3 },
+      { "name": "Kuantan", "country": "Malaysia", "region": "Pahang", "lat": 3.81, "lng": 103.33, "isTaiwan": false, "landingOrder": 4 },
+      { "name": "Changi", "country": "Singapore", "region": "Singapore", "lat": 1.35, "lng": 103.99, "isTaiwan": false, "landingOrder": 5 }
+    ],
+    "companies": [
+      { "companySlug": "chunghwa-telecom", "role": "CONSORTIUM_MEMBER", "notes": "Taiwan investor and landing stakeholder", "sourceUrl": "https://mock.local/catalog/cables/apg#cht", "sourceLabel": "MOCK Cable Catalog", "sourceConfidence": "HIGH", "lastVerifiedAt": "2026-04-09T02:00:00.000Z" },
+      { "companySlug": "chunghwa-telecom", "role": "LANDING_PARTY", "notes": "Taiwan landing party", "sourceUrl": "https://mock.local/catalog/cables/apg#cht-landing", "sourceLabel": "MOCK Cable Catalog", "sourceConfidence": "HIGH", "lastVerifiedAt": "2026-04-09T02:00:00.000Z" },
+      { "companySlug": "singtel", "role": "CONSORTIUM_MEMBER", "notes": "Singapore consortium participant", "sourceUrl": "https://mock.local/catalog/cables/apg#singtel", "sourceLabel": "MOCK Cable Catalog", "sourceConfidence": "MEDIUM", "lastVerifiedAt": "2026-04-08T10:00:00.000Z" }
+    ]
+  },
+  {
+    "slug": "tpe",
+    "name": "Trans-Pacific Express",
+    "shortName": "TPE",
+    "systemType": "INTERNATIONAL",
+    "status": "ONLINE",
+    "taiwanRelated": true,
+    "description": "Trans-Pacific system connecting Taiwan and Northeast Asia with the US West Coast.",
+    "notes": "Often appears in reroute explanations when intra-Asia systems are impaired.",
+    "routeSummary": "Taiwan -> China -> Korea -> US West",
+    "capacityText": "Trans-Pacific backbone",
+    "ownerNotes": "Shared ownership with multinational operators.",
+    "landingPoints": [
+      { "name": "Fangshan", "country": "Taiwan", "region": "Pingtung", "lat": 22.26, "lng": 120.65, "isTaiwan": true, "landingOrder": 1 },
+      { "name": "Chongming", "country": "China", "region": "Shanghai", "lat": 31.62, "lng": 121.39, "isTaiwan": false, "landingOrder": 2 },
+      { "name": "Keoje", "country": "South Korea", "region": "Geoje", "lat": 34.88, "lng": 128.62, "isTaiwan": false, "landingOrder": 3 },
+      { "name": "Nedonna Beach", "country": "United States", "region": "Oregon", "lat": 45.67, "lng": -123.94, "isTaiwan": false, "landingOrder": 4 }
+    ],
+    "companies": [
+      { "companySlug": "chunghwa-telecom", "role": "CONSORTIUM_MEMBER", "notes": "Taiwan consortium participant", "sourceUrl": "https://mock.local/catalog/cables/tpe#cht", "sourceLabel": "MOCK Cable Catalog", "sourceConfidence": "HIGH", "lastVerifiedAt": "2026-04-09T02:00:00.000Z" },
+      { "companySlug": "verizon-business", "role": "OPERATOR", "notes": "US-side operational participant", "sourceUrl": "https://mock.local/catalog/cables/tpe#vz", "sourceLabel": "MOCK Cable Catalog", "sourceConfidence": "MEDIUM", "lastVerifiedAt": "2026-04-08T10:00:00.000Z" }
+    ]
+  },
+  {
+    "slug": "ncp",
+    "name": "New Cross Pacific",
+    "shortName": "NCP",
+    "systemType": "INTERNATIONAL",
+    "status": "ONLINE",
+    "taiwanRelated": true,
+    "description": "New-generation trans-Pacific cable carrying large-scale Asia-US traffic.",
+    "notes": "Useful demo example for showing separation between healthy cable state and internet smoothness.",
+    "routeSummary": "Taiwan -> Korea -> Japan -> US West",
+    "capacityText": "High-capacity trans-Pacific system",
+    "ownerNotes": "Mix of telecom and hyperscaler participation.",
+    "landingPoints": [
+      { "name": "Linkou", "country": "Taiwan", "region": "New Taipei", "lat": 25.08, "lng": 121.39, "isTaiwan": true, "landingOrder": 1 },
+      { "name": "Busan", "country": "South Korea", "region": "Busan", "lat": 35.1, "lng": 129.04, "isTaiwan": false, "landingOrder": 2 },
+      { "name": "Chikura", "country": "Japan", "region": "Chiba", "lat": 34.97, "lng": 139.95, "isTaiwan": false, "landingOrder": 3 },
+      { "name": "Pacific City", "country": "United States", "region": "Oregon", "lat": 45.2, "lng": -123.96, "isTaiwan": false, "landingOrder": 4 }
+    ],
+    "companies": [
+      { "companySlug": "chunghwa-telecom", "role": "CONSORTIUM_MEMBER", "notes": "Taiwan consortium member", "sourceUrl": "https://mock.local/catalog/cables/ncp#cht", "sourceLabel": "MOCK Cable Catalog", "sourceConfidence": "HIGH", "lastVerifiedAt": "2026-04-09T02:00:00.000Z" },
+      { "companySlug": "google", "role": "INVESTOR", "notes": "Hyperscaler investor placeholder", "sourceUrl": "https://mock.local/catalog/cables/ncp#google", "sourceLabel": "MOCK Investment Register", "sourceConfidence": "MEDIUM", "lastVerifiedAt": "2026-04-08T10:00:00.000Z" }
+    ]
+  },
+  {
+    "slug": "tse-1",
+    "name": "Taiwan Strait Express 1",
+    "shortName": "TSE-1",
+    "systemType": "INTERNATIONAL",
+    "status": "AFFECTED",
+    "taiwanRelated": true,
+    "description": "Taiwan Strait system used for cross-strait and regional traffic exchange.",
+    "notes": "Modeled as multi-party even when Taiwan-facing operators are the most visible brands.",
+    "routeSummary": "Taiwan -> Fujian",
+    "capacityText": "Regional short-haul system",
+    "ownerNotes": "Commercial arrangements vary by landing partner.",
+    "landingPoints": [
+      { "name": "Tamsui", "country": "Taiwan", "region": "New Taipei", "lat": 25.17, "lng": 121.44, "isTaiwan": true, "landingOrder": 1 },
+      { "name": "Pingtan", "country": "China", "region": "Fujian", "lat": 25.51, "lng": 119.79, "isTaiwan": false, "landingOrder": 2 }
+    ],
+    "companies": [
+      { "companySlug": "taiwan-mobile", "role": "OWNER", "notes": "Taiwan-side owner placeholder", "sourceUrl": "https://mock.local/catalog/cables/tse-1#twm-owner", "sourceLabel": "MOCK Taiwan Market Note", "sourceConfidence": "HIGH", "lastVerifiedAt": "2026-04-09T02:00:00.000Z" },
+      { "companySlug": "far-eastone", "role": "OPERATOR", "notes": "Taiwan-side operating participant placeholder", "sourceUrl": "https://mock.local/catalog/cables/tse-1#fet-operator", "sourceLabel": "MOCK Taiwan Market Note", "sourceConfidence": "HIGH", "lastVerifiedAt": "2026-04-09T02:00:00.000Z" }
+    ]
+  }
+]
